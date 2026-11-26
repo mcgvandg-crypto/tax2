@@ -1,0 +1,46 @@
+html
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
+    #player { width: 100%; height: 100%; }
+  </style>
+</head>
+<body>
+  <div id="player"></div>
+
+  <script src="https://youtube.com"></script>
+  <script>
+    var player;
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('player', {
+        videoId: 'B_oe25p6o2M', // Replace with your YouTube Video ID
+        playerVars: {
+          autoplay: 1,
+          mute: 1,
+          controls: 0,
+          rel: 0,
+          playsinline: 1
+        },
+        events: {
+          onReady: function(event) {
+            event.target.playVideo();
+          }
+        }
+      });
+    }
+
+    // Unmute on any click or Fire TV remote button press
+    function unmuteVideo() {
+      if (player && player.isMuted()) {
+        player.unMute();
+        player.setVolume(100);
+      }
+    }
+    window.addEventListener('click', unmuteVideo);
+    window.addEventListener('keydown', unmuteVideo);
+  </script>
+</body>
+</html>
